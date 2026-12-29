@@ -1,9 +1,9 @@
 /* ================= start ================= */
-function speel() { $('title').classList.remove('show'); renderKamer(); renderVerbs(); renderInv(); sentence(); if (!S.f.intro) lock(intro); }
+function speel() { $('title').classList.remove('show'); renderKamer(); renderInv(); sentence(); if (!S.f.intro) lock(intro); }
 $('bnew').onclick = () => { podium = false; S = fresh(); save(); audio(); speel(); };
 function zetTaal(t) {
   taal = t; try { localStorage.setItem(TAALKEUS, t); } catch (e) {}
-  paginaTaal(); geluidKnoppen(); renderVerbs(); renderInv(); sentence(); if ($('title').classList.contains('show')) omslag(); else renderKamer();
+  paginaTaal(); geluidKnoppen(); renderInv(); sentence(); if ($('title').classList.contains('show')) omslag(); else renderKamer();
 }
 $('talen').onclick = e => { const b = e.target.closest('button'); if (!b) return; SFX.tik(); zetTaal(b.dataset.taal); $('talen').querySelector(`[data-taal=${taal}]`).focus(); };
 $('bcont').onclick = () => { audio(); speel(); };
@@ -11,7 +11,7 @@ function boot(data) {
   paginaTaal(); geluidKnoppen();
   const s = data && data.kamer && KAMERS[data.kamer] ? data : loadSaved();
   if (s && KAMERS[s.kamer]) { S = Object.assign(fresh(), s); $('bcont').hidden = false; }
-  renderKamer(); renderVerbs(); renderInv(); sentence();
+  renderKamer(); renderInv(); sentence();
   if ($('title').classList.contains('show')) omslag();
 }
 /* omslag: Vera op het kruispunt */

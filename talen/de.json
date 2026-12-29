@@ -120,7 +120,6 @@
  "Gebruik": "Benutze",
  "Praat met": "Rede mit",
  "Geef": "Gib",
- "Automatisch": "Automatisch",
  "Klik voor het logische, rechtsklik voor alle opties": "Klick fürs Naheliegende, Rechtsklick für alle Optionen",
  "Reis met Bakbeest": "Reise mit Ungetüm",
  " aan": " an",
@@ -142,9 +141,6 @@
  "Daar zit niemand op te wachten.": "Darauf wartet niemand.",
  "Mijn gitaar? Dan geef ik nog eerder een nier.": "Meine Gitarre? Eher gebe ich eine Niere her.",
  "Ik ga mijn gitaar niet slopen. Pas bij de toegift.": "Ich zertrümmere meine Gitarre nicht. Erst bei der Zugabe.",
- "Eerst iets uit mijn zakken kiezen.": "Erst mal was aus meinen Taschen aussuchen.",
- "Heb ik al.": "Hab ich schon.",
- "Ik praat al met een versterker. Ergens ligt een grens.": "Ich rede schon mit einem Verstärker. Irgendwo ist Schluss.",
  "Ga erheen": "Hingehen",
  "Reis": "Reisen",
  "gitaar": "Gitarre",
@@ -696,7 +692,7 @@
  "Taal": "Sprache",
  "Hoe speel je?": "Wie spielt man?",
  "<b>Klikken</b> doet wat het meest logisch is: lopen, kijken, praten, pakken of gebruiken. Het label bij de muis zegt wat er gaat gebeuren. <b>Rechtsklikken</b> (op een aanraakscherm: ingedrukt houden) opent een menu met alles wat je met die plek kunt, ook met je voorwerpen. <b>Sleep</b> een voorwerp uit je inventaris naar iets of iemand, of klik het aan en klik daarna waar het op moet.": "<b>Klicken</b> tut das Naheliegendste: gehen, ansehen, reden, nehmen oder benutzen. Das Schild an der Maus sagt, was passieren wird. <b>Rechtsklick</b> (auf einem Touchscreen: gedrückt halten) öffnet ein Menü mit allem, was dort möglich ist, auch mit deinen Gegenständen. <b>Zieh</b> einen Gegenstand aus dem Inventar auf etwas oder jemanden, oder klick ihn an und dann das Ziel.",
- "Klik tijdens het lopen, praten of tijdreizen om door te spoelen. De knoppen met werkwoorden werken ook nog. <b>Vera, wat nu?</b> geeft een hint. Met de toets <b>M</b> zet je geluid en muziek uit en weer aan. Je voortgang blijft in deze browser bewaard.": "Klick beim Gehen, Reden oder Zeitreisen, um vorzuspulen. Die Verbknöpfe funktionieren auch noch. <b>Vera, was jetzt?</b> gibt einen Tipp. Mit der Taste <b>M</b> schaltest du Ton und Musik aus und wieder an. Dein Spielstand bleibt in diesem Browser gespeichert.",
+ "Klik tijdens het lopen, praten of tijdreizen om door te spoelen. Rechtsklik op een voorwerp in je inventaris (of houd het ingedrukt) om het te bekijken. <b>Vera, wat nu?</b> geeft een hint. Met de toets <b>M</b> zet je geluid en muziek uit en weer aan. Je voortgang blijft in deze browser bewaard.": "Klick beim Gehen, Reden oder Zeitreisen, um vorzuspulen. Rechtsklick auf einen Gegenstand im Inventar (oder gedrückt halten), um ihn anzusehen. <b>Vera, was jetzt?</b> gibt einen Tipp. Mit der Taste <b>M</b> schaltest du Ton und Musik aus und wieder an. Dein Spielstand bleibt in diesem Browser gespeichert.",
  "De muziek is weer kapot": "Die Musik ist wieder kaputt",
  "Opnieuw": "Noch mal",
  "Nog even rondkijken": "Noch etwas umsehen",
@@ -707,6 +703,5 @@
  "Praat": "Reden",
  "Metaal­moeheid": "Metall­ermüdung",
  "Speelveld": "Spielfeld",
- "Kies een jaar": "Wähle ein Jahr",
- "Loop": "Gehen"
+ "Kies een jaar": "Wähle ein Jahr"
 }

@@ -2,7 +2,7 @@
 const SAVE = 'duivelsinterval-v1'; /* de oude naam van het spel: zo blijven bewaarde spellen werken */
 const fresh = () => ({ kamer: 'oefenhok', inv: ['gitaar', 'telefoon'], f: {}, x: 330, y: 452, dir: -1 });
 let S = fresh();
-let busy = false, verb = 'loop', pending = null, skip = null, walkTok = 0, phase = 0, talking = false;
+let busy = false, pending = null, skip = null, walkTok = 0, phase = 0, talking = false;
 const f = () => S.f;
 const raw = () => !!S.f.gig, stemt = () => !!S.f.stemt && !S.f.storm;
 const niveau = () => (S.f.storm ? 1 : 0) + (S.f.plaatOpname ? 1 : 0) + (S.f.gig ? 1 : 0);
@@ -38,10 +38,8 @@ function drawVera() {
   e.setAttribute('transform', `translate(${S.x.toFixed(1)},${S.y.toFixed(1)}) scale(${(s * S.dir).toFixed(3)},${s.toFixed(3)})`);
   e.innerHTML = shadow(2, 1, 44) + vera(phase, talking && (Date.now() / 130 | 0) % 2 === 0);
 }
-const VERBS = [['loop', 'Loop naar'], ['kijk', 'Kijk naar'], ['pak', 'Pak'], ['gebruik', 'Gebruik'], ['praat', 'Praat met'], ['geef', 'Geef']];
-const VERBT = Object.fromEntries(VERBS), kaal = t => t.replace(/ (naar|met)$/, '');
+const VERBT = { loop: 'Loop naar', kijk: 'Kijk naar', pak: 'Pak', gebruik: 'Gebruik', praat: 'Praat met', geef: 'Geef' }, kaal = t => t.replace(/ (naar|met)$/, '');
 const dnaam = i => tr(ITEMS[i].n);
-const renderVerbs = () => { $('verbs').innerHTML = VERBS.map(([k, t]) => `<button data-v="${k}" class="${verb === k ? 'on' : ''}">${tr(k === 'loop' ? 'Automatisch' : kaal(t))}</button>`).join(''); };
 function renderInv() {
   $('inv').innerHTML = S.inv.map(i => `<button data-i="${i}" title="${dnaam(i)}" aria-label="${dnaam(i)}" class="${pending === i ? 'sel' : ''}"><svg viewBox="0 0 60 60">${ITEMS[i].ic()}</svg></button>`).join('');
   inHand(); flushDefs();
@@ -59,15 +57,15 @@ function logisch(s) {
   if (NEEM[s.id] && !S.f[NEEM[s.id]]) return 'pak';
   return H['gebruik ' + s.id] ? 'gebruik' : 'kijk';
 }
-const doeV = s => pending ? (verb === 'geef' || (verb === 'loop' && DLG[s.id] && s.id !== 'bakbeest') ? 'geef' : 'gebruik') : verb === 'loop' ? logisch(s) : verb;
-const zin = (doel, v = verb) => {
+const doeV = s => !pending ? logisch(s) : DLG[s.id] && s.id !== 'bakbeest' ? 'geef' : 'gebruik';
+const zin = (doel, v = 'loop') => {
   if (pending && v === 'loop') v = 'gebruik';
   if (!doel && !pending && v === 'loop') return tr('Klik voor het logische, rechtsklik voor alle opties');
   if (doel && !pending && v === 'gebruik' && doel === 'Bakbeest') return tr('Reis met Bakbeest');
   return tr(pending || !doel ? kaal(VERBT[v]) : VERBT[v]) + (pending ? ' ' + dnaam(pending) + tr(v === 'geef' ? ' aan' : ' met') : '') + (doel ? ' ' + tr(doel) : '');
 };
 const sentence = (d, v) => { $('sentence').textContent = zin(d, v); };
-function setVerb(v) { verb = v; pending = null; renderVerbs(); renderInv(); sentence(); }
+function legWeg() { pending = null; renderInv(); sentence(); }
 
 /* ================= spreken ================= */
 const WIE = { vera: ['Vera', '#e2404a'], bakbeest: ['Bakbeest', '#ffb35c'], duco: ['Duco', '#7fd0b0'], kees: ['Kees', '#7fd8ea'], augustina: ['Augustina Glad', '#e6e6e6'],
@@ -175,11 +173,10 @@ async function run(v, id, item, sp) {
 async function lock(fn) {
   busy = true; $('tag').style.display = 'none';
   try { await fn(); } catch (err) { console.error(err); }
-  busy = false; setVerb('loop'); save();
+  busy = false; legWeg(); save();
 }
 function onSpot(sp, v) {
-  const it = pending; if (v === 'loop' || it) v = doeV(sp);
-  if (v === 'geef' && !it) { lock(() => B('Eerst iets uit mijn zakken kiezen.')); return; }
+  const it = pending; if (!v || it) v = doeV(sp);
   lock(async () => {
     if (!await walkTo(sp.op[0], sp.op[1])) return;
     if (sp.k) { S.dir = sp.k; drawVera(); }
@@ -188,11 +185,10 @@ function onSpot(sp, v) {
     if (v !== 'loop') await run(v, sp.id, it, sp);
   });
 }
-function onInv(id, v) {
-  if (v === 'loop') v = 'gebruik';
-  if (pending) { const it = pending; if (it === id) { pending = null; renderInv(); sentence(); } else lock(() => run(v, id, it)); return; }
-  if (v === 'gebruik' || v === 'geef') { pending = id; dingklank(id); renderInv(); sentence(); return; }
-  dingklank(id); lock(() => v === 'pak' ? B('Heb ik al.') : v === 'praat' ? B('Ik praat al met een versterker. Ergens ligt een grens.') : B(ITEMS[id].kijk));
+function onInv(id) {
+  const it = pending; if (it === id) return legWeg();
+  if (it) return lock(() => run('gebruik', id, it));
+  pending = id; dingklank(id); renderInv(); sentence();
 }
 /* ================= muis en aanraking ================= */
 const spotBij = el => { const h = el && el.closest && el.closest('.hs'); return h && plekken().find(x => x.id === h.dataset.id); };
@@ -208,24 +204,23 @@ const CUR = (() => {
 function sluitKeuze() { $('keuze').classList.remove('open'); }
 function openKeuze(s, x, y) {
   if (busy) return; pending = null; renderInv(); $('tag').style.display = 'none'; SFX.tik();
-  const m = $('keuze'), mens = DLG[s.id], vs = [s.uit && 'loop', 'kijk', (mens || H['praat ' + s.id]) && 'praat', !mens && !s.uit && 'pak', !s.uit && (!mens || s.id === 'bakbeest') && 'gebruik'].filter(Boolean);
+  const m = $('keuze'), mens = DLG[s.id], vs = [s.uit && 'loop', 'kijk', (mens || H['praat ' + s.id]) && 'praat', !s.uit && (!mens || H['pak ' + s.id]) && 'pak', !s.uit && (!mens || s.id === 'bakbeest') && 'gebruik'].filter(Boolean);
   m.innerHTML = `<strong>${hoofdletter(tr(s.n))}</strong><div class="r">${vs.map(v => `<button role="menuitem" data-v="${v}">${tr(v === 'loop' ? 'Ga erheen' : v === 'gebruik' && s.id === 'bakbeest' ? 'Reis' : kaal(VERBT[v]))}</button>`).join('')}</div>`
     + (s.uit ? '' : `<div class="r i">${S.inv.map(i => `<button role="menuitem" data-i="${i}" title="${tr(mens && s.id !== 'bakbeest' ? 'Geef' : 'Gebruik')} ${dnaam(i)}" aria-label="${dnaam(i)}"><svg viewBox="0 0 60 60">${ITEMS[i].ic()}</svg></button>`).join('')}</div>`);
   flushDefs(); m.classList.add('open'); const r = $('scene').getBoundingClientRect();
   m.style.left = Math.max(4, Math.min(r.width - m.offsetWidth - 4, x - r.left - 20)) + 'px'; m.style.top = Math.max(4, Math.min(r.height - m.offsetHeight - 4, y - r.top - 14)) + 'px';
-  m.onclick = e => { const b = e.target.closest('button'); if (!b) return; sluitKeuze(); SFX.keuze(); if (b.dataset.i) { verb = 'loop'; pending = b.dataset.i; onSpot(s, 'loop'); } else doeUit(s, b.dataset.v); };
+  m.onclick = e => { const b = e.target.closest('button'); if (!b) return; sluitKeuze(); SFX.keuze(); if (b.dataset.i) { pending = b.dataset.i; onSpot(s); } else onSpot(s, b.dataset.v); };
 }
-function doeUit(s, v) { verb = v; pending = null; onSpot(s, v); }
 let stil = 0; /* tot dit tijdstip een klik negeren: hij hoort bij een andere beweging */
 $('scene').addEventListener('click', e => {
   if (Date.now() < stil) { stil = 0; return; }
   if ($('keuze').classList.contains('open')) return sluitKeuze();
   if (skip) return skip(); if (busy) return; audio();
-  const s = spotAt(e); if (s) return onSpot(s, verb);
+  const s = spotAt(e); if (s) return onSpot(s);
   const sv = $('scene'), p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(sv.getScreenCTM().inverse());
-  SFX.tik(); setVerb('loop'); walkTo(q.x, q.y);
+  SFX.tik(); legWeg(); walkTo(q.x, q.y);
 });
-$('scene').addEventListener('contextmenu', e => { e.preventDefault(); if (skip) return skip(); if (busy) return; audio(); const s = spotAt(e); if (s) openKeuze(s, e.clientX, e.clientY); else { sluitKeuze(); setVerb('loop'); } });
+$('scene').addEventListener('contextmenu', e => { e.preventDefault(); if (skip) return skip(); if (busy) return; audio(); const s = spotAt(e); if (s) openKeuze(s, e.clientX, e.clientY); else { sluitKeuze(); legWeg(); } });
 /* ingedrukt houden op een aanraakscherm */
 let houd = 0, houdXY = null;
 $('scene').addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || busy) return; const s = spotAt(e), { clientX: x, clientY: y } = e; houdXY = [x, y]; clearTimeout(houd); if (s) houd = setTimeout(() => { stil = Date.now() + 900; openKeuze(s, x, y); }, 480); });
@@ -242,26 +237,26 @@ function wijs1(s, x, y) {
 }
 $('scene').addEventListener('mousemove', e => wijs1(spotAt(e), e.clientX, e.clientY));
 $('scene').addEventListener('mouseleave', () => { $('tag').style.display = 'none'; });
-$('verbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !busy) { SFX.tik(); setVerb(b.dataset.v); } });
-/* voorwerpen: klikken pakt vast, slepen mag ook, rechtsklik bekijkt */
+/* voorwerpen: klikken pakt vast, slepen mag ook, rechtsklik of ingedrukt houden bekijkt */
+const bekijk = id => { if (busy) return; dingklank(id); lock(() => B(ITEMS[id].kijk)); };
 let sleep = null;
 const volg = (x, y) => { $('hand').style.transform = `translate(${x - 27}px,${y - 27}px)`; };
 document.addEventListener('pointermove', e => {
   volg(e.clientX, e.clientY); if (!sleep) return;
-  if (!sleep.los && Math.hypot(e.clientX - sleep.x, e.clientY - sleep.y) > 9) { sleep.los = true; if (verb !== 'geef') verb = 'loop'; pending = sleep.id; inHand(); dingklank(sleep.id); }
+  if (!sleep.los && Math.hypot(e.clientX - sleep.x, e.clientY - sleep.y) > 9) { sleep.los = true; clearTimeout(houd); pending = sleep.id; inHand(); dingklank(sleep.id); }
   if (sleep.los) wijs1(spotBij(document.elementFromPoint(e.clientX, e.clientY)), e.clientX, e.clientY);
 });
-$('inv').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b && !busy && e.button === 0) { sleep = { id: b.dataset.i, x: e.clientX, y: e.clientY, los: false }; volg(e.clientX, e.clientY); } });
+$('inv').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b && !busy && e.button === 0) { sleep = { id: b.dataset.i, x: e.clientX, y: e.clientY, los: false }; volg(e.clientX, e.clientY); clearTimeout(houd); if (e.pointerType !== 'mouse') houd = setTimeout(() => { sleep = null; stil = Date.now() + 900; bekijk(b.dataset.i); }, 480); } });
 document.addEventListener('pointerup', e => {
   const d = sleep; sleep = null; if (!d || !d.los) return; stil = Date.now() + 250; $('tag').style.display = 'none';
   const el = document.elementFromPoint(e.clientX, e.clientY), s = spotBij(el), i = el && el.closest && el.closest('#inv button');
-  if (s && !busy) onSpot(s, verb); else if (i && i.dataset.i !== d.id && !busy) onInv(i.dataset.i, 'gebruik'); else { pending = null; renderInv(); sentence(); }
+  if (s && !busy) onSpot(s); else if (i && i.dataset.i !== d.id && !busy) onInv(i.dataset.i); else legWeg();
 });
 document.addEventListener('pointercancel', () => { if (sleep && sleep.los) { pending = null; renderInv(); } sleep = null; });
-$('inv').addEventListener('click', e => { if (Date.now() < stil) return; const b = e.target.closest('button'); if (b && !busy) { audio(); onInv(b.dataset.i, verb); } });
+$('inv').addEventListener('click', e => { if (Date.now() < stil) return; const b = e.target.closest('button'); if (b && !busy) { audio(); onInv(b.dataset.i); } });
 $('inv').addEventListener('mousemove', e => { if (busy || sleep) return; const b = e.target.closest('button'); $('sentence').textContent = b ? hoofdletter(dnaam(b.dataset.i)) : zin(); });
-$('inv').addEventListener('contextmenu', e => { e.preventDefault(); const b = e.target.closest('button'); if (b && !busy) { dingklank(b.dataset.i); lock(() => B(ITEMS[b.dataset.i].kijk)); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !busy) { sluitKeuze(); if (pending) setVerb('loop'); } });
+$('inv').addEventListener('contextmenu', e => { e.preventDefault(); const b = e.target.closest('button'); if (b) bekijk(b.dataset.i); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !busy) { sluitKeuze(); if (pending) legWeg(); } });
 $('bhint').addEventListener('click', () => { if (busy) { if (skip) skip(); return; } if (!$('title').classList.contains('show')) { SFX.tik(); lock(() => B(hint())); } });
 $('bmenu').addEventListener('click', () => { if (busy) return; $('bcont').hidden = false; $('fin').classList.remove('show'); $('title').classList.add('show'); });
 document.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Escape' || e.key === '.') && skip) { e.preventDefault(); skip(); } });

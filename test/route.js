@@ -27,7 +27,7 @@ const inv = i => { if (!has(i)) throw new Error('mist ' + i); };
   await reis(1954); await doe('loop', 'jdeur'); await doe('geef', 'abe', 'telefoon'); inv('bladmuziek'); await doe('loop', 'jukedeur'); await doe('geef', 'ruby', 'bladmuziek'); await doe('geef', 'rosetta', 'bladmuziek'); await doe('gebruik', 'speaker', 'speld'); inv('dollar');
   await reis(1977); await doe('loop', 'gutterdeur'); await doe('geef', 'pete', 'dollar'); inv('plaat'); await doe('loop', 'gutter'); await doe('gebruik', 'draaitafel', 'plaat'); if (S.f.gig) throw 1; await doe('gebruik', 'gokkast', 'stemsleutel'); await doe('gebruik', 'draaitafel', 'plaat'); if (!S.f.gig) throw 1;
   await reis(2026); await praat('duco', 'lange kabel'); await doe('loop', 'trap'); await doe('gebruik', 'paneel', 'stemsleutel'); await doe('gebruik', 'paneel', 'kabel'); await doe('loop', 'kelder'); await doe('gebruik', 'bakbeest', 'gitaar'); chk();
-  for (const v of VERBS) for (const i of [null, ...Object.keys(ITEMS)]) { pending = i; for (const d of [null, 'Bakbeest', 'raam']) zin(d, v[0]); } pending = null;
+  for (const v in VERBT) for (const i of [null, ...Object.keys(ITEMS)]) { pending = i; for (const d of [null, 'Bakbeest', 'raam']) zin(d, v); } pending = null;
   for (const g of [{}, { fx: 0, muz: 0 }]) { Object.assign(GEL, g); geluidKnoppen(); }
   for (const x of [{}, { mbcA: 1, mbcB: 1, mbcC: 1 }]) { Object.assign(S.f, x); toonEinde(); }
   for (const k in KAMERS) { S.kamer = k; renderKamer(); plekken().forEach(p => openKeuze(p, 0, 0)); }

@@ -120,7 +120,6 @@
  "Gebruik": "Use",
  "Praat met": "Talk to",
  "Geef": "Give",
- "Automatisch": "Automatic",
  "Klik voor het logische, rechtsklik voor alle opties": "Click for the obvious, right-click for every option",
  "Reis met Bakbeest": "Travel with Behemoth",
  " aan": " to",
@@ -142,9 +141,6 @@
  "Daar zit niemand op te wachten.": "Nobody is waiting for that.",
  "Mijn gitaar? Dan geef ik nog eerder een nier.": "My guitar? I’d sooner give away a kidney.",
  "Ik ga mijn gitaar niet slopen. Pas bij de toegift.": "I’m not smashing my guitar. Not until the encore.",
- "Eerst iets uit mijn zakken kiezen.": "I should pick something from my pockets first.",
- "Heb ik al.": "Already got it.",
- "Ik praat al met een versterker. Ergens ligt een grens.": "I’m already talking to an amplifier. There has to be a line somewhere.",
  "Ga erheen": "Go there",
  "Reis": "Travel",
  "gitaar": "guitar",
@@ -696,7 +692,7 @@
  "Taal": "Language",
  "Hoe speel je?": "How to play",
  "<b>Klikken</b> doet wat het meest logisch is: lopen, kijken, praten, pakken of gebruiken. Het label bij de muis zegt wat er gaat gebeuren. <b>Rechtsklikken</b> (op een aanraakscherm: ingedrukt houden) opent een menu met alles wat je met die plek kunt, ook met je voorwerpen. <b>Sleep</b> een voorwerp uit je inventaris naar iets of iemand, of klik het aan en klik daarna waar het op moet.": "<b>Clicking</b> does the most logical thing: walk, look, talk, pick up or use. The label by the mouse tells you what will happen. <b>Right-clicking</b> (on a touch screen: press and hold) opens a menu with everything you can do there, including with your items. <b>Drag</b> an item from your inventory onto something or someone, or click it and then click its target.",
- "Klik tijdens het lopen, praten of tijdreizen om door te spoelen. De knoppen met werkwoorden werken ook nog. <b>Vera, wat nu?</b> geeft een hint. Met de toets <b>M</b> zet je geluid en muziek uit en weer aan. Je voortgang blijft in deze browser bewaard.": "Click while walking, talking or time travelling to skip ahead. The verb buttons still work too. <b>Vera, what now?</b> gives a hint. The <b>M</b> key turns sound and music off and on. Your progress is saved in this browser.",
+ "Klik tijdens het lopen, praten of tijdreizen om door te spoelen. Rechtsklik op een voorwerp in je inventaris (of houd het ingedrukt) om het te bekijken. <b>Vera, wat nu?</b> geeft een hint. Met de toets <b>M</b> zet je geluid en muziek uit en weer aan. Je voortgang blijft in deze browser bewaard.": "Click while walking, talking or time travelling to skip ahead. Right-click an item in your inventory (or press and hold it) to look at it. <b>Vera, what now?</b> gives a hint. The <b>M</b> key turns sound and music off and on. Your progress is saved in this browser.",
  "De muziek is weer kapot": "The music is broken again",
  "Opnieuw": "Play again",
  "Nog even rondkijken": "Look around some more",
@@ -707,6 +703,5 @@
  "Praat": "Talk",
  "Metaal­moeheid": "Metal Fatigue",
  "Speelveld": "Playing field",
- "Kies een jaar": "Choose a year",
- "Loop": "Walk"
+ "Kies een jaar": "Choose a year"
 }

@@ -120,7 +120,6 @@
  "Gebruik": "Utiliser",
  "Praat met": "Parler à",
  "Geef": "Donner",
- "Automatisch": "Automatique",
  "Klik voor het logische, rechtsklik voor alle opties": "Clic pour l’évident, clic droit pour toutes les options",
  "Reis met Bakbeest": "Voyager avec Mastodonte",
  " aan": " à",
@@ -142,9 +141,6 @@
  "Daar zit niemand op te wachten.": "Personne n’attend ça.",
  "Mijn gitaar? Dan geef ik nog eerder een nier.": "Ma guitare ? Plutôt donner un rein.",
  "Ik ga mijn gitaar niet slopen. Pas bij de toegift.": "Je ne vais pas fracasser ma guitare. Pas avant le rappel.",
- "Eerst iets uit mijn zakken kiezen.": "D’abord choisir quelque chose dans mes poches.",
- "Heb ik al.": "Je l’ai déjà.",
- "Ik praat al met een versterker. Ergens ligt een grens.": "Je parle déjà à un ampli. Il y a des limites.",
  "Ga erheen": "Y aller",
  "Reis": "Voyager",
  "gitaar": "guitare",
@@ -696,7 +692,7 @@
  "Taal": "Langue",
  "Hoe speel je?": "Comment jouer ?",
  "<b>Klikken</b> doet wat het meest logisch is: lopen, kijken, praten, pakken of gebruiken. Het label bij de muis zegt wat er gaat gebeuren. <b>Rechtsklikken</b> (op een aanraakscherm: ingedrukt houden) opent een menu met alles wat je met die plek kunt, ook met je voorwerpen. <b>Sleep</b> een voorwerp uit je inventaris naar iets of iemand, of klik het aan en klik daarna waar het op moet.": "<b>Cliquer</b> fait ce qui est le plus logique : marcher, regarder, parler, prendre ou utiliser. L’étiquette près de la souris annonce ce qui va se passer. <b>Le clic droit</b> (sur écran tactile : appui long) ouvre un menu avec tout ce qui est possible à cet endroit, même avec tes objets. <b>Fais glisser</b> un objet de l’inventaire vers quelque chose ou quelqu’un, ou clique dessus puis sur sa cible.",
- "Klik tijdens het lopen, praten of tijdreizen om door te spoelen. De knoppen met werkwoorden werken ook nog. <b>Vera, wat nu?</b> geeft een hint. Met de toets <b>M</b> zet je geluid en muziek uit en weer aan. Je voortgang blijft in deze browser bewaard.": "Clique pendant la marche, les dialogues ou les voyages dans le temps pour accélérer. Les boutons de verbes marchent aussi. <b>Vera, et maintenant ?</b> donne un indice. La touche <b>M</b> coupe et remet le son et la musique. Ta progression est conservée dans ce navigateur.",
+ "Klik tijdens het lopen, praten of tijdreizen om door te spoelen. Rechtsklik op een voorwerp in je inventaris (of houd het ingedrukt) om het te bekijken. <b>Vera, wat nu?</b> geeft een hint. Met de toets <b>M</b> zet je geluid en muziek uit en weer aan. Je voortgang blijft in deze browser bewaard.": "Clique pendant la marche, les dialogues ou les voyages dans le temps pour accélérer. Clic droit sur un objet de l’inventaire (ou appui long) pour le regarder. <b>Vera, et maintenant ?</b> donne un indice. La touche <b>M</b> coupe et remet le son et la musique. Ta progression est conservée dans ce navigateur.",
  "De muziek is weer kapot": "La musique est de nouveau cassée",
  "Opnieuw": "Rejouer",
  "Nog even rondkijken": "Se promener encore un peu",
@@ -707,6 +703,5 @@
  "Praat": "Parler",
  "Metaal­moeheid": "Fatigue du métal",
  "Speelveld": "Aire de jeu",
- "Kies een jaar": "Choisis une année",
- "Loop": "Marcher"
+ "Kies een jaar": "Choisis une année"
 }
