@@ -233,7 +233,8 @@ function wijs1(s, x, y) {
   if ((s ? s.id : '') !== boven) { boven = s ? s.id : ''; if (s && AC) SFX.zweef(); }
   if (!s) { tag.style.display = 'none'; $('scene').style.cursor = busy ? 'progress' : CUR.vloer; if (!busy) sentence(); return; }
   const v = doeV(s); sentence(s.n, v); tag.textContent = zin(s.n, v); document.querySelectorAll('.hs').forEach(h => { h.style.cursor = pending ? 'none' : CUR[v]; });
-  const r = $('stagebox').getBoundingClientRect(); tag.style.display = 'block'; const w = tag.offsetWidth / 2 + 6; tag.style.left = Math.max(w, Math.min(r.width - w - 8, x - r.left)) + 'px'; tag.style.top = Math.max(44, y - r.top - (pending ? 22 : 0)) + 'px';
+  const r = $('stagebox').getBoundingClientRect(); tag.style.display = 'block'; const w = tag.offsetWidth / 2 + 6; tag.style.left = Math.max(w, Math.min(r.width - w - 8, x - r.left)) + 'px'; /* vrij van de muisaanwijzer of het voorwerp in de hand; bovenin het beeld komt het label eronder */
+  const m = y - r.top, h = tag.offsetHeight; tag.style.top = (m - h - 38 >= 4 ? m - h - 38 : m + 38) + 'px';
 }
 $('scene').addEventListener('mousemove', e => wijs1(spotAt(e), e.clientX, e.clientY));
 $('scene').addEventListener('mouseleave', () => { $('tag').style.display = 'none'; });
