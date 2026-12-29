@@ -1,0 +1,19 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  doorloop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Bouwen
+        run: python3 bouw.py
+      - name: index.html hoort bij de broncode
+        run: git diff --exit-code --stat -- index.html
+      - name: Spel uitspelen in vier talen
+        run: node test/doorloop.js
