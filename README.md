@@ -6,7 +6,7 @@ Gitarist Vera Vonk speelt in 2026 twee verboden noten, veel te hard. De klap sch
 
 ## Spelen
 
-Open `index.html` in een browser. Alles zit in dat ene bestand; alleen de lettertypen komen van Google Fonts. Zonder internet valt het spel terug op standaardletters.
+Open `index.html` in een browser. Alles zit in dat ene bestand, ook de lettertypen. Het spel werkt dus zonder internet.
 
 - **Klikken** doet wat het meest logisch is.
 - **Rechtsklikken** (of ingedrukt houden op een aanraakscherm) toont alle mogelijkheden.
@@ -44,5 +44,6 @@ Wie een Nederlandse tekst wijzigt, past in `talen/` ook de sleutel aan. Zonder v
 - De logo's van Metal BC (Metal Business Club) en Stichting No Guts No Glory zijn van die organisaties. Regel hun toestemming voordat je het spel openbaar maakt.
 - De historische muzikanten in het spel zeggen verzonnen teksten. Zij of hun erfgenamen zijn niet bij het spel betrokken.
 - Alle muziek is voor het spel gemaakt, behalve de opening van *Eine kleine Nachtmusik* van Mozart (publiek domein).
+- De lettertypen in `assets/fonts/` hebben een eigen open licentie: Special Elite valt onder de Apache-licentie, de andere onder de SIL Open Font License. De teksten staan ernaast.
 
-Er is nog geen licentie gekozen.
+Voor het spel zelf is nog geen licentie gekozen.
