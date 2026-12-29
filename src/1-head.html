@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metaalmoeheid</title>
+<meta name="claude:search" content="Een point-and-click-avontuur in graphic-novelstijl over de geschiedenis van harde muziek: van de klassieke muziek in Wenen 1789, via de blues in Mississippi 1954 en de punk in Londen 1977, naar metal in Amsterdam 2026. De speler is gitarist Vera Vonk en reist door de tijd met een pratende buizenversterker. Verzamel voorwerpen, praat met personages en los puzzels op waarbij het verleden de toekomst verandert. Speelbaar in het Nederlands, Engels, Duits en Frans. Ook wel een grafisch avonturenspel, tijdreisspel of muziekspel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@125,900&family=Kalam:wght@700&family=Oswald:wght@500;700&family=Pirata+One&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0a0c;--red:#d3202b;--paper:#ece3cf;--cap:#efd98f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#17151a;color:var(--paper);font:500 16px/1.45 Oswald,sans-serif;color-scheme:dark;overflow-x:clip;
+  background-image:radial-gradient(#ffffff0d 1.2px,transparent 1.5px);background-size:7px 7px}
+header{max-width:1140px;margin:0 auto;padding:14px 16px 8px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+h1{font:400 clamp(34px,5.4vw,54px)/1 "Pirata One",serif;margin:0;color:var(--red);letter-spacing:.5px}
+header p{margin:0;color:#a59d90;font:400 14px "Special Elite",monospace}
+#wrap{max-width:1140px;margin:0 auto;padding:0 16px 20px}
+#stagebox{position:relative;overflow:hidden;background:#000;aspect-ratio:2/1;user-select:none;-webkit-user-select:none;touch-action:manipulation;border:4px solid var(--ink);outline:7px solid var(--paper);margin:7px;box-shadow:0 24px 60px #000c}
+#stagebox.shake{animation:shake .5s linear}
+@keyframes shake{0%,100%{transform:none}15%{transform:translate(-9px,5px) rotate(-.5deg)}30%{transform:translate(8px,-6px) rotate(.5deg)}50%{transform:translate(-6px,-3px)}70%{transform:translate(5px,4px)}85%{transform:translate(-3px,1px)}}
+#scene{display:block;width:100%;height:100%;cursor:crosshair}
+#scene .hs{fill:transparent;cursor:pointer}
+#schoon,#hero,#fg{pointer-events:none}
+#tag{position:absolute;pointer-events:none;padding:2px 10px;background:var(--ink);color:#fff;font:500 14px Oswald,sans-serif;white-space:nowrap;transform:translateX(-50%);display:none;border:2px solid var(--paper)}
+#loc:empty{display:none}#loc{position:absolute;right:0;bottom:0;background:var(--cap);color:var(--ink);font:400 clamp(10px,1.3vw,14px) "Special Elite",monospace;padding:5px 10px 3px;border:3px solid var(--ink);border-width:3px 0 0 3px;pointer-events:none}
+/* animaties: nooit op een element met een transform-attribuut */
+.flick{animation:flick 4s infinite}
+@keyframes flick{0%,100%{opacity:1}43%{opacity:1}45%{opacity:.55}47%{opacity:.95}52%{opacity:.7}55%{opacity:1}}
+.buzz{animation:buzz 2.7s steps(1) infinite}
+@keyframes buzz{0%,100%{opacity:1}62%{opacity:.25}64%{opacity:1}68%{opacity:.4}70%{opacity:1}}
+.mote{animation:mote 11s ease-in-out infinite}
+@keyframes mote{0%,100%{transform:translate(0,0);opacity:.1}50%{transform:translate(20px,-30px);opacity:.7}}
+.rain{animation:rain .7s linear infinite}
+@keyframes rain{from{transform:translate(40px,-60px)}to{transform:translate(-60px,520px)}}
+.fog{animation:fog 26s ease-in-out infinite alternate}
+@keyframes fog{from{transform:translate(-70px,0)}to{transform:translate(90px,0)}}
+.smoke{animation:smoke 5s ease-out infinite}
+@keyframes smoke{from{transform:translate(0,0);opacity:.5}to{transform:translate(14px,-80px);opacity:0}}
+.pogo{animation:pogo .42s ease-in-out infinite alternate}
+@keyframes pogo{to{transform:translate(0,-14px)}}
+.spin{animation:spin 9s linear infinite;transform-box:view-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.beam{animation:beam 3s ease-in-out infinite alternate}
+@keyframes beam{from{opacity:.35}to{opacity:.95}}
+/* ballonnen */
+#bubble{position:absolute;max-width:min(46%,410px);padding:11px 18px 9px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:26px;pointer-events:none;
+  width:max-content;font:700 clamp(13px,1.75vw,18px)/1.22 Kalam,cursive;text-align:center}
+#bubble b{position:absolute;left:16px;top:-14px;background:var(--c);color:var(--ink);font:400 12px/1.3 Anton,sans-serif;padding:1px 8px;letter-spacing:.7px;border:2px solid var(--ink);white-space:nowrap}
+#bubble::after,#bubble::before{content:"";position:absolute;left:var(--punt,50%);border:solid transparent}
+#bubble::after{bottom:-19px;margin-left:-12px;border-width:19px 9px 0 15px;border-top-color:var(--ink)}
+#bubble::before{bottom:-12px;margin-left:-8px;border-width:13px 6px 0 11px;border-top-color:#fff;z-index:1}
+#bubble.links::after{left:auto;right:-19px;bottom:auto;top:var(--punt);margin:-12px 0 0;border-width:9px 0 15px 19px;border-color:transparent transparent transparent var(--ink)}
+#bubble.links::before{left:auto;right:-12px;bottom:auto;top:var(--punt);margin:-8px 0 0;border-width:6px 0 11px 13px;border-color:transparent transparent transparent #fff}
+#bubble.rechts::after{left:-19px;bottom:auto;top:var(--punt);margin:-12px 0 0;border-width:9px 19px 15px 0;border-color:transparent var(--ink) transparent transparent}
+#bubble.rechts::before{left:-12px;bottom:auto;top:var(--punt);margin:-8px 0 0;border-width:6px 13px 11px 0;border-color:transparent #fff transparent transparent}
+#bubble.cap{left:0!important;top:0!important;transform:none;max-width:min(62%,560px);background:var(--cap);border-radius:0;border-width:0 3px 3px 0;text-align:left;font:400 clamp(12px,1.6vw,17px)/1.35 "Special Elite",monospace;padding:10px 16px 7px}
+#bubble.cap::before,#bubble.cap::after,#bubble.cap b{display:none}
+#bubble.amp{background:var(--ink);color:#ffb35c;border-color:#ffb35c;border-radius:4px;font-family:"Special Elite",monospace;font-weight:400}
+#bubble.amp::after{border-top-color:#ffb35c}#bubble.amp::before{border-top-color:var(--ink)}
+#bubble.amp.rechts::after{border-color:transparent #ffb35c transparent transparent}#bubble.amp.rechts::before{border-color:transparent var(--ink) transparent transparent}
+#hand{position:fixed;left:0;top:0;width:54px;height:54px;pointer-events:none;display:none;z-index:9;filter:drop-shadow(3px 4px 0 #0009)}
+#hand svg{width:100%;height:100%;display:block}
+#keuze{position:absolute;display:none;z-index:6;width:max-content;max-width:300px;background:var(--ink);border:3px solid var(--paper);padding:8px;box-shadow:7px 8px 0 #000a}
+#keuze.open{display:block}
+#keuze strong{display:block;font:400 17px/1.2 Anton,sans-serif;letter-spacing:.5px;color:var(--cap);margin:0 2px 7px}
+#keuze .r{display:flex;flex-wrap:wrap;gap:5px}
+#keuze .r+.r{margin-top:7px;padding-top:7px;border-top:1px solid #4a454d}
+#keuze button{font:500 15px Oswald,sans-serif;min-height:40px;padding:0 13px;background:#221f26;color:var(--paper);border:2px solid #4a454d;cursor:pointer}
+#keuze button:hover,#keuze button:focus-visible{background:var(--red);border-color:var(--red);color:#fff}
+#keuze .i button{width:44px;height:44px;padding:2px;background:var(--paper)}#keuze .i button:hover{background:#fff}
+#keuze svg{width:100%;height:100%;display:block}
+#sfx{position:absolute;left:50%;top:44%;font:400 clamp(44px,11vw,128px)/1 Anton,sans-serif;color:#ffe23a;-webkit-text-stroke:clamp(5px,1vw,12px) var(--ink);paint-order:stroke fill;transform:translate(-50%,-50%) rotate(-8deg);pointer-events:none;opacity:0;white-space:nowrap}
+#sfx.pop{animation:pop 1.3s ease-out}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(.3)}12%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1.15)}22%{transform:translate(-50%,-50%) rotate(-8deg) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1.04)}}
+/* bediening */
+#sentence{height:34px;display:flex;align-items:center;justify-content:center;color:var(--cap);font:400 16px "Special Elite",monospace;margin:10px 0 4px}
+#dialog button,.btn{font:500 16px Oswald,sans-serif;letter-spacing:.4px;border:2px solid #4a454d;border-radius:0;min-height:46px;cursor:pointer;background:#221f26;color:var(--paper)}
+.btn:hover{border-color:var(--paper)}
+#tas{position:relative;margin-top:20px;padding:20px 12px 12px;border:3px solid #4a454d;background:#0b0a0c80}
+#tasnaam{position:absolute;left:12px;top:-15px;margin:0;padding:3px 12px 2px;background:var(--cap);color:var(--ink);border:3px solid var(--ink);font:400 16px/1.2 Anton,sans-serif;letter-spacing:.7px}
+#inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;min-height:66px;align-content:start}
+#inv button{touch-action:none;aspect-ratio:1;background:var(--paper);border:3px solid var(--ink);border-radius:0;padding:3px;cursor:pointer;outline:1px solid #4a454d}
+#inv button:hover{background:#fff6dd}
+#inv button.sel{outline:4px solid var(--red)}
+#inv svg{width:100%;height:100%;display:block}
+#dialog{display:none;flex-direction:column;gap:5px}
+#dialog button{text-align:left;padding:9px 14px;font:700 16px Kalam,cursive;line-height:1.25}
+#dialog button:hover{background:var(--paper);color:var(--ink)}
+#panel.talk #tas{display:none}
+#panel.talk #dialog{display:flex}
+#tools{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.btn{padding:6px 18px}
+.btn.big{background:var(--red);border-color:var(--red);color:#fff;font:400 20px Anton,sans-serif;letter-spacing:1px;padding:9px 28px}
+.btn.big:hover{background:#ef2f3b}
+button:focus-visible{outline:3px solid #ffe23a;outline-offset:2px}
+.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:16px}
+.ov.show{display:flex}
+#title{background:linear-gradient(90deg,#0b0a0cf5 22%,#0b0a0ccc 44%,#0b0a0c22 68%,transparent);align-items:flex-start;text-align:left;padding-left:5%}
+#title h2{font:400 clamp(40px,8.6vw,100px)/.84 "Pirata One",serif;color:var(--red);margin:0 0 14px}
+#title p{max-width:min(440px,46%);margin:0 0 8px;color:var(--paper);font:400 clamp(12px,1.6vw,16px)/1.45 "Special Elite",monospace}
+#title .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+#talen .btn{min-height:38px;padding:4px 13px;font-size:14px;background:#0b0a0ccc}
+#talen .btn[aria-pressed=true]{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+#dial{background:#0b0a0ce6}
+#dial h3,#fin h3{font:400 clamp(24px,4.4vw,44px)/1.05 "Pirata One",serif;color:var(--red);margin:0 0 14px}
+#eras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,820px)}
+#eras button{border:4px solid var(--ink);outline:4px solid var(--paper);border-radius:0;padding:clamp(10px,3vw,30px) 6px;cursor:pointer;color:#fff;font:500 clamp(11px,1.5vw,15px)/1.25 Oswald,sans-serif;background-blend-mode:multiply;margin:4px}
+#eras b{display:block;font:400 clamp(24px,5vw,50px)/1 Anton,sans-serif;margin-bottom:6px}
+#eras button:hover:not([disabled]){outline-color:#ffe23a}
+#eras button[disabled]{opacity:.35;cursor:default}
+#warp::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(from 3deg at 50% 50%,var(--red) 0 5deg,var(--ink) 5deg 12deg)}
+#warp.on::before{animation:wiel 5s linear}
+@keyframes wiel{to{transform:rotate(72deg)}}
+#warp b,#warp span{position:relative}
+#warp{pointer-events:none;overflow:hidden;opacity:0;transition:opacity .25s;display:flex}
+#warp.on{opacity:1}
+#warp b{font:400 clamp(70px,18vw,200px)/1 Anton,sans-serif;color:#fff;-webkit-text-stroke:clamp(8px,1.6vw,18px) var(--ink);paint-order:stroke fill;transform:rotate(-4deg)}
+#warp span{background:var(--cap);color:var(--ink);border:3px solid var(--ink);padding:7px 16px 4px;font:400 clamp(13px,2.2vw,22px) "Special Elite",monospace}
+#fin{background:#0b0a0cf5;overflow:auto;justify-content:flex-start;padding-top:22px}
+#fin .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;max-width:940px;width:100%;margin:0 0 14px}
+#fin .card{background:var(--paper);border:4px solid var(--ink);padding:10px 12px;text-align:left;color:var(--ink);font:400 clamp(12px,1.35vw,14px)/1.4 "Special Elite",monospace}
+#fin .card b{font:400 28px/1.1 Anton,sans-serif;display:block;color:var(--red)}
+#help{max-width:1140px;margin:0 auto;padding:0 24px 30px;color:#a59d90;font-size:15px}
+#help summary{cursor:pointer;color:var(--paper)}
+#help p{max-width:75ch}
+@media(max-width:640px){#bubble{max-width:64%}#title p{max-width:74%}#title p+p,#title h2{display:none}
+  #title{padding:6px 4%}#title p{max-width:96%;font-size:11.5px;line-height:1.3;margin:0}
+  #title .row{margin-top:6px;gap:6px}#title .btn.big{font-size:16px;min-height:38px;padding:4px 16px}#talen span{display:none}#talen .btn{min-height:34px}#talen .btn::before{content:attr(lang);text-transform:uppercase}
+  #dial{padding:4px 10px}#dial h3{font-size:20px;margin:0 0 5px}#eras{gap:6px}#eras button{padding:7px 2px;margin:2px;outline-width:2px}#eras b{margin-bottom:2px}#dialx{margin-top:6px!important;min-height:32px;padding:2px 14px;font-size:14px}
+  #keuze{position:fixed;left:10px!important;right:10px;top:auto!important;bottom:10px;width:auto;max-width:none}}
+@media(prefers-reduced-motion:reduce){#stagebox.shake,.flick,.buzz,.mote,.rain,.fog,.smoke,.pogo,.spin,.beam{animation:none}#warp{transition:none}#warp.on::before{animation:none}}
+</style>
+</head>
+<body>
+<header><h1 data-t>Metaalmoeheid</h1><p data-t>Een tijdreis van menuet naar metal</p></header>
+<div id="wrap">
+  <div id="stagebox">
+    <svg id="scene" viewBox="6 3 948 474" preserveAspectRatio="xMidYMid meet" data-ta="Speelveld">
+      <defs>
+        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="1.9" height="5" fill="#0b0a0c"/></pattern>
+        <pattern id="hatchL" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><rect width="1.5" height="7" fill="#0b0a0c"/></pattern>
+        <pattern id="xhatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0,0 L6,6 M6,0 L0,6" stroke="#0b0a0c" stroke-width="1.2"/></pattern>
+        <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3" cy="3" r="1.9" fill="#0b0a0c"/></pattern>
+        <pattern id="brick" width="52" height="28" patternUnits="userSpaceOnUse"><path d="M0,0 H52 M0,14 H52 M12,0 V14 M38,14 V28" stroke="#0b0a0c" stroke-width="2" fill="none"/></pattern>
+        <pattern id="grille" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#4b3f2c"/><path d="M0,0 L6,6 M6,0 L0,6" stroke="#15120e" stroke-width="1.6"/></pattern>
+        <pattern id="checker" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="scale(1,.36) rotate(45)"><rect width="30" height="30" fill="#0b0a0c"/><rect x="30" y="30" width="30" height="30" fill="#0b0a0c"/></pattern>
+        <pattern id="cobble" width="46" height="20" patternUnits="userSpaceOnUse"><path d="M2,10 Q2,2 12,2 Q22,2 22,10 M25,10 Q25,2 35,2 Q45,2 45,10 M-10,20 Q-10,12 0,12 Q10,12 10,20 M13,20 Q13,12 23,12 Q33,12 33,20 M36,20 Q36,12 46,12 Q56,12 56,20" fill="none" stroke="#0b0a0c" stroke-width="2"/></pattern>
+        <pattern id="tartan" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#b01c28"/><path d="M4,0 V14 M0,4 H14" stroke="#0b0a0c" stroke-width="3.4"/><path d="M10,0 V14 M0,10 H14" stroke="#e8d9a0" stroke-width="1"/></pattern>
+        <pattern id="tiles" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0,0 H7 M0,0 V7" stroke="#0b0a0c" stroke-width="1.4"/></pattern>
+        <linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <linearGradient id="gVl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050308" stop-opacity=".1"/><stop offset="1" stop-color="#050308" stop-opacity=".85"/></linearGradient>
+        <linearGradient id="gU" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <linearGradient id="gR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <linearGradient id="gL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <radialGradient id="gE" cx=".5" cy=".45" r=".72"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+        <mask id="mDown" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#gD)"/></mask>
+        <mask id="mUp" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#gU)"/></mask>
+        <mask id="mRight" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#gR)"/></mask>
+        <mask id="mLeft" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#gL)"/></mask>
+        <radialGradient id="vig" cx=".5" cy=".48" r=".74"><stop offset=".5" stop-color="#050308" stop-opacity="0"/><stop offset="1" stop-color="#050308" stop-opacity=".78"/></radialGradient>
+        <mask id="mEdge" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#gE)"/></mask>
+        <filter id="rough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".021" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="b20" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+      </defs>
+      <defs id="defs"></defs>
+      <g id="room" filter="url(#rough)"></g><g id="schoon"></g><g id="hero"></g><g id="fg"></g><g id="hits"></g>
+    </svg>
+    <div id="loc"></div>
+    <div id="tag"></div>
+    <div id="sfx" aria-hidden="true"></div>
+    <div id="bubble" hidden><b></b><span></span></div>
+    <div id="keuze" role="menu"></div>
+    <div id="dial" class="ov" role="dialog" data-ta="Kies een jaar">
+      <h3 data-t>Draai aan de tijdknop</h3>
+      <div id="eras"></div>
+      <button class="btn" id="dialx" style="margin-top:16px" data-t>Toch niet</button>
+    </div>
+    <div id="warp" class="ov"><b id="warpt"></b><span id="warps"></span></div>
+    <div id="title" class="ov show">
+      <h2 data-t>Metaal&shy;moeheid</h2>
+      <p data-t>Vera Vonk speelde twee verboden noten, veel te hard. De klap scheurde een gat in de tijd en raakte in 1789 precies de verkeerde man.</p>
+      <p data-t>Nu heeft de blues nooit bestaan. Geen rock-’n-roll, geen punk, geen metal. Alleen panfluit. Maak de muziek weer kapot.</p>
+      <div class="row"><button class="btn big" id="bnew" data-t>Nieuw spel</button><button class="btn big" id="bcont" hidden data-t>Verder spelen</button></div>
+      <div class="row" id="talen" role="group" data-ta="Taal"></div>
+    </div>
+    <div id="fin" class="ov"></div>
+  </div>
+  <div id="hand" aria-hidden="true"></div>
+  <div id="sentence"></div>
+  <div id="panel"><section id="tas" aria-labelledby="tasnaam"><h2 id="tasnaam" data-t>Inventaris</h2><div id="inv"></div></section><div id="dialog"></div></div>
+  <div id="tools"><button class="btn" id="bhint" data-t>Vera, wat nu?</button><button class="btn" id="bgeluid">Geluid: aan</button><button class="btn" id="bmuziek">Muziek: aan</button><button class="btn" id="bmenu" data-t>Hoofdmenu</button></div>
+</div>
+<details id="help">
+  <summary data-t>Hoe speel je?</summary>
+  <p data-t><b>Klikken</b> doet wat het meest logisch is: lopen, kijken, praten, pakken of gebruiken. Het label bij de muis zegt wat er gaat gebeuren. <b>Rechtsklikken</b> (op een aanraakscherm: ingedrukt houden) opent een menu met alles wat je met die plek kunt, ook met je voorwerpen. <b>Sleep</b> een voorwerp uit je inventaris naar iets of iemand, of klik het aan en klik daarna waar het op moet.</p>
+  <p data-t>Klik tijdens het lopen, praten of tijdreizen om door te spoelen. Rechtsklik op een voorwerp in je inventaris (of houd het ingedrukt) om het te bekijken. <b>Vera, wat nu?</b> geeft een hint. Met de toets <b>M</b> zet je geluid en muziek uit en weer aan. Je voortgang blijft in deze browser bewaard.</p>
+</details>
+<script>
+{
