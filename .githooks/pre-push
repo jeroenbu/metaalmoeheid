@@ -1,0 +1,9 @@
+#!/bin/sh
+# Houdt rechtstreeks pushen, overschrijven en verwijderen van main tegen. Wijzigingen gaan via een pull request.
+while read -r _ _ doel _; do
+  if [ "$doel" = refs/heads/main ]; then
+    echo "Niet rechtstreeks naar main: maak een branch en een pull request." >&2
+    exit 1
+  fi
+done
+exit 0

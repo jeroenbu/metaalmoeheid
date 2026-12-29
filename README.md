@@ -27,6 +27,12 @@ node test/doorloop.js
 
 De test speelt het hele spel in alle vier de talen door zonder browser. Hij meldt vastlopers en teksten zonder vertaling. Nodig: Python 3 en Node.js, zonder extra pakketten.
 
+Wijzigingen gaan via een branch en een pull request naar `main`. GitHub draait dan dezelfde test en controleert of `index.html` opnieuw is gebouwd. Zet na het klonen één keer het lokale slot op `main` aan:
+
+```
+git config core.hooksPath .githooks
+```
+
 | Map of bestand | Inhoud |
 |---|---|
 | `src/1-head.html` | pagina en opmaak |
