@@ -45,11 +45,14 @@ git config core.hooksPath .githooks
 
 Wie een Nederlandse tekst wijzigt, past in `talen/` ook de sleutel aan. Zonder vertaling toont het spel de Nederlandse tekst.
 
-## Logo's, personen en muziek
+## Licentie
 
-- De logo's van Metal BC (Metal Business Club) en Stichting No Guts No Glory zijn van die organisaties. Regel hun toestemming voordat je het spel openbaar maakt.
+Het spel valt onder de [MIT-licentie](LICENSE): je mag het gebruiken, aanpassen en verspreiden als je de licentietekst meelevert. Niet onder die licentie vallen:
+
+- **De logo's** van Metal BC (Metal Business Club) en Stichting No Guts No Glory. Die zijn van die organisaties, ook waar ze in `src/` zijn nagetekend of in `index.html` zijn ingebouwd. Vraag hun toestemming of haal de logo's weg als je het spel of een eigen versie verspreidt.
+- **De lettertypen** in `assets/fonts/`, die ook in `index.html` zijn ingebouwd. Special Elite valt onder de Apache-licentie, de andere onder de SIL Open Font License. De teksten staan ernaast.
+
+## Personen en muziek
+
 - De historische muzikanten in het spel zeggen verzonnen teksten. Zij of hun erfgenamen zijn niet bij het spel betrokken.
 - Alle muziek is voor het spel gemaakt, behalve de opening van *Eine kleine Nachtmusik* van Mozart (publiek domein).
-- De lettertypen in `assets/fonts/` hebben een eigen open licentie: Special Elite valt onder de Apache-licentie, de andere onder de SIL Open Font License. De teksten staan ernaast.
-
-Voor het spel zelf is nog geen licentie gekozen.
